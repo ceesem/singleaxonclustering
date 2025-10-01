@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.26.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "singlepathclustering"
+version = "0.0.1"
+description = "Clustering bundles from single skeleton paths"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "fastremap>=1.17.7",
+    "gpytoolbox>=0.3.7",
+    "matplotlib>=3.9.4",
+    "navis>=1.10.0",
+    "networkx>=3.2.1",
+    "numpy>=2.0.2",
+    "pandas>=2.3.3",
+    "plotly>=6.3.0",
+    "point-cloud-utils>=0.34.0",
+    "pyvista[jupyter]>=0.46.3",
+    "scikit-learn>=1.6.1",
+    "scipy>=1.13.1",
+    "seaborn>=0.13.2",
+]
+authors = [
+    { name = "Casey Schneider-Mizell", email = "caseysm@gmail.com" },
+]
+
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel",
+]
+lint = [
+    "ruff",
+]
+profile = [
+    "scalene",
+    "pyinstrument",
+]
+
+[tool.uv]
+default-groups = ["dev", "lint", "profile"]
+
+[tool.ruff]
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select=["E9","F63","F7","F82"]
+
+[tool.poe.tasks.profile-all]
+cmd = "uv run scalene"
+help = "Profile cpu and memory of task with scalene"
+
+[tool.poe.tasks.profile]
+cmd = "uv run pyinstrument -r html"
+help = "Profile cpu of task with pyinstrument"
